@@ -451,6 +451,42 @@
   .moto-wheel.front { right: 0; }
   .moto-wheel.rear { left: 0; }
 
+  /* ─── HERO VIDEO (locker) ─── */
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    z-index: 2;
+    background: var(--blue);
+  }
+  #hero .hero-overlay { z-index: 3; }
+  @media (max-width: 1279px) {
+    #hero .hero-overlay {
+      background: linear-gradient(to bottom,
+        rgba(12,26,64,0.35) 0%, rgba(12,26,64,0.15) 30%,
+        rgba(12,26,64,0.65) 55%, rgba(12,26,64,0.92) 100%);
+    }
+  }
+  @media (min-width: 1280px) {
+    .hero-video {
+      inset: auto;
+      top: 50%;
+      right: 4rem;
+      transform: translateY(-50%);
+      height: 80vh;
+      width: auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+      z-index: 4;
+    }
+    #hero .hero-content { padding-right: calc(45vh + 8rem); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
+
   /* Dark overlay for hero */
   .hero-overlay {
     position: absolute;
@@ -1857,6 +1893,11 @@
     <div class="domino-grid-line dgl-v" style="left:33%"></div>
     <div class="domino-grid-line dgl-v" style="left:66%"></div>
   </div>
+
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+         poster="hero-locker-poster.jpg" aria-hidden="true">
+    <source src="hero-locker.mp4" type="video/mp4">
+  </video>
 
   <div class="hero-overlay"></div>
 
